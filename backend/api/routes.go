@@ -22,7 +22,7 @@ func newRouter(
 	}
 	register("GET", "/participants/{participantId}/calendar", calendarHandler.GetParticipantCalendar)
 
-	return withJSONContentType(mux)
+	return withCORS(withJSONContentType(mux))
 }
 
 func withPrefix(mux *http.ServeMux, prefix string) func(method, subPath string, fn http.HandlerFunc) {
@@ -72,8 +72,8 @@ func (w *muxErrorResponseWriter) finish() {
 	}
 
 	body := w.body.String()
-	if w.status == http.StatusNotFound && body != "404 page not found\n" ||
-		w.status == http.StatusMethodNotAllowed && body != "Method Not Allowed\n" {
+	if (w.status == http.StatusNotFound && body != "404 page not found\n") ||
+		(w.status == http.StatusMethodNotAllowed && body != "Method Not Allowed\n") {
 		w.ResponseWriter.WriteHeader(w.status)
 		_, _ = w.ResponseWriter.Write([]byte(body))
 		return
