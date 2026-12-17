@@ -63,7 +63,7 @@ func parseCalendarQuery(r *http.Request, asOf string) (contracts.GetParticipantC
 		return contracts.GetParticipantCalendarRequest{}, errors.New("participantId is required")
 	}
 
-	rawMonth := strings.TrimSpace(q.Get("month"))
+	rawMonth := q.Get("month")
 	if rawMonth == "" {
 		return contracts.GetParticipantCalendarRequest{}, errors.New("month is required")
 	}

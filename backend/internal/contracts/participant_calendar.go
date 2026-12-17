@@ -3,7 +3,6 @@ package contracts
 import (
 	"GlobantDevicePortal/internal/calendar"
 	"GlobantDevicePortal/internal/compliance"
-	"GlobantDevicePortal/internal/entities"
 )
 
 type GetParticipantCalendarRequest struct {
@@ -15,18 +14,25 @@ type GetParticipantCalendarRequest struct {
 }
 
 type GetParticipantCalendarResponse struct {
-	Participant entities.Participant  `json:"participant"`
-	Year        int                   `json:"year"`
-	Month       int                   `json:"month"`
-	WeekStart   calendar.WeekStart    `json:"weekStart"`
-	Days        []CalendarDayResponse `json:"days"`
+	ParticipantID string                `json:"participantId"`
+	Site          string                `json:"site"`
+	Month         string                `json:"month"`
+	Days          []CalendarDayResponse `json:"days"`
 }
 
 type CalendarDayResponse struct {
-	Date      string              `json:"date"`
-	WearHours float64             `json:"wearHours"`
-	SyncCount int                 `json:"syncCount"`
-	State     compliance.DayState `json:"state"`
-	WearMet   bool                `json:"wearMet"`
-	SyncMet   bool                `json:"syncMet"`
+	Date  string              `json:"date"`
+	State compliance.DayState `json:"state"`
+	Wear  WearResponse        `json:"wear"`
+	Sync  SyncResponse        `json:"sync"`
+}
+
+type WearResponse struct {
+	Hours float64 `json:"hours"`
+	Met   bool    `json:"met"`
+}
+
+type SyncResponse struct {
+	Count int  `json:"count"`
+	Met   bool `json:"met"`
 }

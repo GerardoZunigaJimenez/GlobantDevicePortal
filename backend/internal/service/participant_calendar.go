@@ -1,13 +1,12 @@
 package service
 
 import (
-	"fmt"
-	"strings"
-
 	"GlobantDevicePortal/internal/calendar"
 	"GlobantDevicePortal/internal/compliance"
 	"GlobantDevicePortal/internal/contracts"
 	"GlobantDevicePortal/internal/storage"
+	"fmt"
+	"strings"
 )
 
 type ParticipantCalendar interface {
@@ -63,20 +62,23 @@ func (s *participantCalendar) GetParticipantCalendar(
 		}
 
 		days = append(days, contracts.CalendarDayResponse{
-			Date:      dateStr,
-			WearHours: wearHours,
-			SyncCount: syncCount,
-			State:     eval.State,
-			WearMet:   eval.WearMet,
-			SyncMet:   eval.SyncMet,
+			Date:  dateStr,
+			State: eval.State,
+			Wear: contracts.WearResponse{
+				Hours: wearHours,
+				Met:   eval.WearMet,
+			},
+			Sync: contracts.SyncResponse{
+				Count: syncCount,
+				Met:   eval.SyncMet,
+			},
 		})
 	}
 
 	return contracts.GetParticipantCalendarResponse{
-		Participant: participant,
-		Year:        grid.Year,
-		Month:       grid.Month,
-		WeekStart:   grid.WeekStart,
-		Days:        days,
+		ParticipantID: participant.ParticipantID,
+		Site:          participant.Site,
+		Month:         fmt.Sprintf("%d-%02d", req.Year, req.Month),
+		Days:          days,
 	}, nil
 }
