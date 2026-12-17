@@ -1,7 +1,6 @@
 package api
 
 import (
-	"GlobantDevicePortal/internal/loader"
 	"context"
 	"errors"
 	"fmt"
@@ -13,15 +12,15 @@ import (
 
 	"GlobantDevicePortal/internal/config"
 	"GlobantDevicePortal/internal/handler"
+	"GlobantDevicePortal/internal/loader"
 	"GlobantDevicePortal/internal/service"
 	"GlobantDevicePortal/internal/storage"
 )
 
 const (
-	defaultAddr = ":8080"
-	// Maximum time to complete shutdown: 10 minutes.
-	defaultShutdownTimeout = 10 * time.Minute
-	defaultSeedDir         = "../seed" //
+	defaultAddr            = ":8080"
+	defaultSeedDir         = "../seed"
+	defaultShutdownTimeout = 5 * time.Second
 )
 
 type App struct {
@@ -45,7 +44,7 @@ func NewApp() (*App, error) {
 	calendarHdl := handler.NewParticipantCalendarHandler(calendarSvc, cfg.AsOf)
 
 	return &App{
-		httpHandler:     newRouter(calendarHdl),
+		httpHandler:     newRouter(nil, calendarHdl),
 		calendarHandler: calendarHdl,
 	}, nil
 }

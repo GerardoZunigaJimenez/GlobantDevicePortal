@@ -6,12 +6,27 @@ import (
 	"GlobantDevicePortal/internal/handler"
 )
 
-func newRouter(calendarHandler handler.ParticipantCalendarHandler) http.Handler {
+const studyPrefix = "/api/studies/alpha"
+
+func newRouter(
+	participantHandler http.HandlerFunc,
+	calendarHandler handler.ParticipantCalendarHandler,
+) http.Handler {
 	mux := http.NewServeMux()
-	mux.
-		mux.HandleFunc("GET /api/studies/alpha/participants/{participantId}/calendar", calendarHandler.GetParticipantCalendar)
+	register := withPrefix(mux, studyPrefix)
+
+	if participantHandler != nil {
+		register("GET", "/participants/{participantId}", participantHandler)
+	}
+	register("GET", "/participants/{participantId}/calendar", calendarHandler.GetParticipantCalendar)
 
 	return withJSONContentType(mux)
+}
+
+func withPrefix(mux *http.ServeMux, prefix string) func(method, subPath string, fn http.HandlerFunc) {
+	return func(method, subPath string, fn http.HandlerFunc) {
+		mux.HandleFunc(method+" "+prefix+subPath, fn)
+	}
 }
 
 func withJSONContentType(next http.Handler) http.Handler {
