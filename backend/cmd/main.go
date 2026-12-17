@@ -1,17 +1,13 @@
 package main
 
 import (
-	"fmt"
 	"log"
 
-	"GlobantDevicePortal/internal/config"
+	"GlobantDevicePortal/api"
 )
 
 func main() {
-	cfg, err := config.Load()
-	if err != nil {
-		log.Fatalf("config error: %v", err)
+	if err := api.Serve(":8080"); err != nil {
+		log.Fatalf("server error: %v", err)
 	}
-
-	fmt.Printf("GlobantDevicePortal config loaded -> PORT=%s AS_OF=%s\n", cfg.Port, cfg.AsOf)
 }

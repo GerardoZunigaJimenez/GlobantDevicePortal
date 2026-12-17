@@ -2,8 +2,10 @@ SHELL := /bin/bash
 
 AS_OF ?= 2026-10-21
 PORT ?= 8080
+DLV_ADDR ?= :2345
+DEBUG_BIN := backend/bin/device-portal-debug
 
-.PHONY: help dev backend frontend test clean
+.PHONY: help dev backend frontend test debug clean
 
 help:
 	@echo "Available targets for GlobantDevicePortal:"
@@ -11,6 +13,7 @@ help:
 	@echo "  make backend   - Run Go server (AS_OF=$(AS_OF) PORT=$(PORT))"
 	@echo "  make frontend  - Run React/Vite dev server"
 	@echo "  make test      - Run Go backend tests"
+	@echo "  make debug     - Start Go backend under Delve on $(DLV_ADDR) for GoLand remote debug"
 	@echo "  make clean     - Remove build artifacts"
 
 backend:
@@ -25,6 +28,16 @@ frontend:
 
 test:
 	cd backend && AS_OF=$(AS_OF) go test -v ./...
+
+debug:
+	@mkdir -p backend/bin
+	cd backend && AS_OF=$(AS_OF) PORT=$(PORT) dlv debug ./cmd \
+		--headless \
+		--listen=$(DLV_ADDR) \
+		--accept-multiclient \
+		--api-version=2 \
+		--log \
+		--output=bin/device-portal-debug
 
 dev:
 	@trap 'kill 0' EXIT; \
