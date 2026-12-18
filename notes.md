@@ -13,3 +13,8 @@ I am a Go backend dev, so my main skill is backend and architecture. Because we 
 7. **Makefile checks:** I tested the backend again and added `check-go` and `check-fe` in the `Makefile` to make sure Go and frontend tools are ready before running.
 8. **Frontend setup:** I created the frontend with **Vite + Vanilla TypeScript** (`vanilla-ts`), added the `/api` proxy to `http://localhost:8080` in `vite.config.ts`, and checked that `fetch` works from the browser.
    Ccurrently I'm on this step, generating the frontend. XD!!!
+
+## NOTE: Work Plan is the PDF added to the repo, at root folder
+[GlobantDevicePortal_WorkPlan_Update.pdf](./GlobantDevicePortal_WorkPlan_Update.pdf)
+
+
