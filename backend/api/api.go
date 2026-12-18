@@ -83,6 +83,7 @@ func Serve(addr string) error {
 	quit := make(chan os.Signal, 1)
 	signal.Notify(quit, syscall.SIGINT, syscall.SIGTERM)
 
+	fmt.Println("Golang Backend Running, Waiting for Requests on port", addr)
 	select {
 	case err := <-errCh:
 		return err
